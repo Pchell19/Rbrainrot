@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class InputTest : MonoBehaviour
 {
     private Input inputActions;
+    private Vector2 ib;
     void Awake()
     {
         inputActions = new Input();
@@ -13,12 +15,17 @@ public class InputTest : MonoBehaviour
         inputActions.Enable();
     }
 
-    // Update is called once per frame
     void FixedUpdate()
     {
         if (inputActions.Player.Jump.triggered)
         {
             Debug.Log("Jump");
+        }
+
+        ib = inputActions.Player.Aim.ReadValue<Vector2>();
+        if (ib.magnitude > 0)
+        {
+            //Debug.Log(ib);
         }
     }
 }
